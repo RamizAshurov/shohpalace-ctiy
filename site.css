@@ -8,7 +8,7 @@
   --ink:#1F1D1C; --ink-2:#5E5853; --on-dark:#F8F4EF; --on-dark-2:#CDC6C1;
   --line:rgba(31,29,28,.17); --line-dark:rgba(248,244,239,.22);
   --err:#A23B2A;
-  --gut:clamp(20px,4vw,60px); --wrap:1800px; --head:76px; --bar:34px;
+  --gut:clamp(20px,4vw,60px); --wrap:1800px; --head:76px; --bar:0px;
   --font-display:"TT Norms Pro Serif","Source Serif 4",Georgia,"Times New Roman",serif; --font-text:Geologica,system-ui,sans-serif;
   /* размеры: hero и сцены, заголовок раздела, заголовок поменьше, h3 */
   --fs-hero:clamp(40px,5.3vw,98px); --fs-title:clamp(32px,3.7vw,64px); --fs-title-m:clamp(26px,2.5vw,40px); --fs-h3:clamp(20px,1.5vw,25px); --ls:.004em;
@@ -58,7 +58,7 @@ p{margin:0;max-width:52ch;text-wrap:pretty}
 .btn:focus-visible{outline:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--focus,var(--ink));outline-offset:4px}
 .btn:focus-visible{outline:1px solid transparent}
-.dark,.top:not(.lite),.hero,.intro,.scene,.mos,.tour,.req,.foot,.ai,.mbar,.proto-bar,.zoom,.ab,.sx{--focus:var(--gold-500)}
+.dark,.top:not(.lite),.hero,.intro,.scene,.mos,.tour,.req,.foot,.ai,.mbar,.zoom,.ab,.sx{--focus:var(--gold-500)}
 /* ссылка: подчёркивание уходит вправо и рисуется заново */
 .link{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding:0 0 7px;cursor:pointer;font-weight:400;font-size:var(--fs-up);line-height:1.4;letter-spacing:.1em;text-transform:uppercase;text-align:left}
 .link .arr{width:26px;height:11px;flex:none;transition:transform .5s var(--ease)}
@@ -87,8 +87,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 .mo [data-r=pic].in>span{clip-path:inset(0)}
 .mo [data-r=pic].in>span>img{transform:none}
 /* полоса прототипа */
-.proto-bar{background:var(--graphite-800);color:var(--on-dark-2);font-size:var(--fs-cap);line-height:20px;display:flex;justify-content:center;align-items:center;gap:0 18px;padding:7px var(--gut);height:var(--bar);white-space:nowrap}
-.proto-bar a{color:var(--on-dark);text-decoration:underline;text-decoration-color:var(--gold-500);text-underline-offset:4px;text-decoration-thickness:1px}
 .only-m{display:none}
 /* шапка: логотип, черта, разделы, поиск, заявка в рамке, звонок, WhatsApp, черта, язык */
 .top{position:sticky;top:0;z-index:40;height:var(--head);color:var(--on-dark);--hl:rgba(248,244,239,.3);transition:color .45s}
@@ -1093,7 +1091,6 @@ body .ai .ai-send:hover,body .ai .ai-send:focus-visible,body .ai .ai-mic:hover,b
   .pj{grid-template-columns:minmax(0,1fr);gap:48px}
 }
 @media (max-width:389px){
-  .proto-bar{font-size:12px}
   .find-n a{letter-spacing:.06em}
   .blist{gap:0 18px}
   .brow span{font-size:13px}

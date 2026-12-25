@@ -1663,7 +1663,7 @@ function route(){
   document.title = (fx ? flatTitle(fx) : {city:'Шоҳ Палас Сити',flats:'Выбор квартиры, Шоҳ Палас Сити',fav:'Избранное, Шоҳ Палас Сити',about:'О компании Шоҳ Палас',projects:'Проекты Шоҳ Палас',contacts:'Контакты Шоҳ Палас',notes:'Заметки для разработки'}[r] || 'Шоҳ Палас, строительная компания в Душанбе');
   heroStop(); { const ts=$('.toast'); if(ts) ts.classList.remove('on'); }
   document.documentElement.classList.toggle('nt',/^(flats|floor-|block-|flat-|fav)/.test(r));
-  page.innerHTML = `<div class="proto-bar"><span>Прототип<span class="hide-m"> для согласования</span> · <span class="hide-m">номера и </span>статусы<span class="hide-m"> квартир</span> для примера</span><a href="#notes">Что настоящее</a></div>` + header(r) + `<main>${html}</main>` + footer() + mbar(r, r==='fav'&&favLive().length?favCtx():'');
+  page.innerHTML = header(r) + `<main>${html}</main>` + footer() + mbar(r, r==='fav'&&favLive().length?favCtx():'');
   zoomOff(); wkOff(); document.body.classList.remove('menu-open','modal-open','sx-open'); const so=$('[data-sx]'); if(so) so.classList.remove('open'); const mo=$('[data-modal]'); if(mo) mo.classList.remove('open'); leadFrom=null;
   document.documentElement.lang = 'ru'; // тексты страниц пока на русском, переведены только меню и кнопки
   if($('[data-results]')) renderResults(); else if($('#page .pln, #page [data-rooms]')) planFill();
@@ -1687,8 +1687,8 @@ const fabHit = (fab,a,sel) => { for(let i=0;i<5;i++) for(let k=0;k<5;k++) if(doc
 const fabDodge = () => {
   const fab=$('.ai-fab'); if(!fab||innerWidth<=820) return;
   const a=fab.getBoundingClientRect(); if(!a.width) return;
-  if(!fab.classList.contains('mini')) fab.dataset.w=Math.round(a.width);
-  const keep=fab.matches(':focus-visible'), pick=/^#(flats|flat-|floor-|block-|fav)/.test(location.hash), w=+fab.dataset.w||a.width, vw=document.documentElement.clientWidth, vh=innerHeight;
+  if(!fab.classList.contains('mini')) fab.dataset.full=Math.round(a.width);
+  const keep=fab.matches(':focus-visible'), pick=/^#(flats|flat-|floor-|block-|fav)/.test(location.hash), w=+fab.dataset.full||a.width, vw=document.documentElement.clientWidth, vh=innerHeight;
   // место полной кнопки считаем от окна: сама кнопка сдвинута, пока скрыта или сжата
   const hit=fabHit(fab,{left:vw-28-w,top:vh-80,width:w,height:52},FAB_SEL);
   if(!hit||!pick){ fab.classList.remove('mini'); fab.classList.toggle('away',hit&&!keep); return; }
