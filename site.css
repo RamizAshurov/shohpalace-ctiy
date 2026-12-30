@@ -878,11 +878,6 @@ body .ai .ai-send:hover,body .ai .ai-send:focus-visible,body .ai .ai-mic:hover,b
 .curtain.go{visibility:visible;animation:up 1s cubic-bezier(.7,0,.12,1) forwards}
 @keyframes up{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
 /* служебная страница заметок */
-.notes{border-top:1px solid var(--line);padding:32px 0}
-.notes h3{margin-bottom:14px}
-.notes li{margin-bottom:8px}
-.notes ul{padding-left:20px;margin:0}
-.notes li,.notes p{max-width:86ch}
 .zoomable{display:block;border:0;background:none;padding:0;margin:0 auto;cursor:zoom-in;max-width:100%;mix-blend-mode:multiply}
 .zoom{position:fixed;inset:0;z-index:90;background:var(--graphite-900);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
 .zoom.open{display:block}
